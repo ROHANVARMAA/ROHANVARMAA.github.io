@@ -4,62 +4,88 @@
 <head>
     <title>Rohan Varma | Data Science Student</title>
 
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
     <style>
         body {
-            font-family: Arial, sans-serif;
-            background-color: #e9eef2;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(to right, #1f2937, #111827);
             margin: 0;
-            padding: 40px;
+            padding: 0;
+            color: #f3f4f6;
         }
 
         .container {
-            background-color: white;
-            padding: 30px;
-            border-radius: 10px;
             max-width: 900px;
-            margin: auto;
-            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+            margin: 60px auto;
+            padding: 40px;
+            background-color: #1e293b;
+            border-radius: 12px;
+            box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.5);
         }
 
         h1 {
             margin-bottom: 5px;
-            color: #222;
+            font-weight: 600;
+            font-size: 36px;
         }
 
         h2 {
-            margin-top: 35px;
-            color: #333;
-            border-bottom: 2px solid #ddd;
-            padding-bottom: 5px;
+            margin-top: 40px;
+            font-weight: 500;
+            border-bottom: 1px solid #374151;
+            padding-bottom: 8px;
+        }
+
+        p {
+            line-height: 1.6;
         }
 
         .profile-img {
-            margin-top: 20px;
-            width: 350px;
+            margin-top: 25px;
+            width: 100%;
+            max-width: 450px;
             border-radius: 12px;
+            display: block;
+        }
+
+        ul {
+            margin-top: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
         }
 
         .button {
             display: inline-block;
-            padding: 10px 20px;
-            background-color: #0066cc;
+            padding: 12px 22px;
+            background-color: #3b82f6;
             color: white;
-            border-radius: 6px;
+            border-radius: 8px;
             text-decoration: none;
-            margin-top: 10px;
+            margin-top: 15px;
+            transition: 0.3s;
         }
 
         .button:hover {
-            background-color: #004999;
+            background-color: #2563eb;
         }
 
         a {
-            color: #0066cc;
+            color: #60a5fa;
             text-decoration: none;
         }
 
         a:hover {
             text-decoration: underline;
+        }
+
+        .role {
+            font-weight: 300;
+            font-size: 18px;
+            color: #cbd5e1;
         }
     </style>
 
@@ -70,17 +96,21 @@
     <div class="container">
 
         <h1>Rohan Varma</h1>
-        <p><strong>Student | Data Science & Data Analytics</strong></p>
+        <p class="role">Student | Data Science & Data Analytics</p>
 
-        <img src="profile.jpg" alt="Rohan Varma" class="profile-img">
+        <img src="profile.jpg" alt="Rohan Varma enjoying skyline view" class="profile-img">
+
+        <p>
+            I really enjoy that skyline view. It reminds me to stay ambitious and
+            keep pushing myself to grow both personally and professionally.
+        </p>
 
         <h2>About Me</h2>
 
         <p>
-            I am a student at the University of Illinois Urbana-Champaign
-            studying Information Sciences and Data Science.
-            I am interested in data analytics, machine learning,
-            and using data to solve real-world problems.
+            I am a student at the University of Illinois Urbana-Champaign studying
+            Information Sciences and Data Science. I am interested in data analytics,
+            machine learning, and using data to solve real-world problems.
         </p>
 
         <p>
@@ -108,7 +138,7 @@
         <h2>GitHub</h2>
 
         <p>
-            Visit my GitHub profile:
+            Check out my work on GitHub:
             <a href="https://github.com/ROHANVARMAA" target="_blank">
                 github.com/ROHANVARMAA
             </a>

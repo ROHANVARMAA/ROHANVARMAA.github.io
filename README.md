@@ -2,7 +2,7 @@
 
 [Live portfolio](https://rohanvarmaa.github.io/)
 
-A responsive, static portfolio for an Information Sciences and Data Science student at UIUC. It presents professional experience and the Music Intelligence Lab project with its measured benchmarks.
+A responsive, static portfolio for an Information Sciences and Data Science student at UIUC. It presents professional experience, the Music Intelligence Lab project with its measured benchmarks, and selected UIUC coursework in data storytelling, exploratory analysis, and dataset creation.
 
 ## Structure
 - `index.html`: semantic content, metadata and navigation

@@ -37,3 +37,10 @@ def test_verified_metrics():
         assert number in html
     for private in ("Halil Kilicoglu","Cantaloupe","602","Rate My Crib","ratemycrib"):
         assert private.lower() not in html.lower()
+
+def test_academic_projects():
+    html=(ROOT/"index.html").read_text()
+    for title in ("NBA Player Performance Analysis","Book Ratings &amp; Bestseller Popularity","Music Mood &amp; Theme Dataset"):
+        assert title in html
+    for link in ("https://github.com/Data-Dunkers/data/blob/main/NBA/player/nba_player_stats_2024-2025.csv","https://github.com/ROHANVARMAA/is310-coding-assignments/tree/main/pandas-eda","https://github.com/ROHANVARMAA/is310-coding-assignments/tree/main/music_dataset"):
+        assert link in html

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rohanvarmaa.github.io/sitemap.xml

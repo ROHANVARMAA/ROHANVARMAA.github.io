@@ -1,26 +1,18 @@
-# Rohan Varma | Portfolio
+# Rohan Varma — Portfolio
 
-Personal portfolio website for Rohan Varma, an Information Sciences and Data Science student at the University of Illinois Urbana-Champaign.
+[Live portfolio](https://rohanvarmaa.github.io/)
 
-[Visit the portfolio website](https://rohanvarmaa.github.io/)
+A responsive, static portfolio for an Information Sciences and Data Science student at UIUC. It presents professional experience and the Music Intelligence Lab project with its measured benchmarks.
 
-## Repository contents
+## Structure
+- `index.html`: semantic content, metadata and navigation
+- `assets/style.css`: responsive layout and typography
+- `assets/app.js`: mobile menu, section navigation and decorative point-cloud visual
+- `assets/fonts/`: locally hosted Inter and Space Grotesk under their respective SIL Open Font Licenses
+- `profile.jpg`: original skyline photograph
+- `ROHAN_RESUME.pdf`: public-facing resume
+- `tests/test_portfolio.py`: local browser checks
 
-- `index.html` — portfolio page and styles
-- `profile.jpg` — profile photograph
-- `ROHAN_RESUME.pdf` — resume linked from the website
+Run `python -m http.server 8000` and visit `http://localhost:8000`. No build step or external services are required. The prior portfolio is preserved on the `archive/pre-portfolio-redesign` branch.
 
-## Preview locally
-
-Open `index.html` in a web browser, or serve this directory using Python:
-
-```bash
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
-## Related work
-
-- [Spotify Music Intelligence Dashboard](https://github.com/ROHANVARMAA/spotify-music-intelligence-dashboard)
-- [IS 310 coursework](https://github.com/ROHANVARMAA/is310-coding-assignments)
+For browser checks install Playwright and pytest, then run `pytest -q tests` (uses a local Chromium executable when available).

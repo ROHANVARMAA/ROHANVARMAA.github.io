@@ -44,3 +44,8 @@ def test_academic_projects():
         assert title in html
     for link in ("https://github.com/Data-Dunkers/data/blob/main/NBA/player/nba_player_stats_2024-2025.csv","https://github.com/ROHANVARMAA/is310-coding-assignments/tree/main/pandas-eda","https://github.com/ROHANVARMAA/is310-coding-assignments/tree/main/music_dataset"):
         assert link in html
+
+def test_intelligenc_prototype_disclosure():
+    html=(ROOT/"index.html").read_text()
+    assert "Intelligenc" in html and "AI-assisted prototype" in html
+    assert "public deployment and runtime verification are not yet available" in html

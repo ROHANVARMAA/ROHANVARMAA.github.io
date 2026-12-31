@@ -7,8 +7,8 @@ A responsive, static portfolio for an Information Sciences and Data Science stud
 ## Structure
 - `index.html`: semantic content, metadata and navigation
 - `assets/style.css`: responsive layout and typography
-- `assets/app.js`: mobile menu, section navigation and decorative point-cloud visual
-- `assets/fonts/`: locally hosted Inter and Space Grotesk under their respective SIL Open Font Licenses
+- `assets/app.js`: mobile menu, section navigation and interactive skills globe
+- `assets/fonts/`: locally hosted Inter, Syne and Space Grotesk under their respective SIL Open Font Licenses
 - `profile.jpg`: original skyline photograph
 - `ROHAN_RESUME.pdf`: public-facing resume
 - `tests/test_portfolio.py`: local browser checks

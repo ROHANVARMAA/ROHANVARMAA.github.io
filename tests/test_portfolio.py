@@ -90,3 +90,19 @@ def test_keyboard_and_no_script(browser_and_url):
     assert page.get_by_role("navigation").get_by_role("link",name="Work",exact=True).is_visible()
     assert page.get_by_role("heading",name="Music Intelligence Lab").is_visible()
     page.close()
+
+@pytest.mark.parametrize("width", [1440,390])
+def test_research_and_interactive_skills(browser_and_url, width):
+    browser,url=browser_and_url
+    page=open_page(browser,url,width,900)
+    assert page.get_by_text("Jan 2026 – May 2026",exact=True).count()==1
+    assert page.evaluate("document.fonts.check('800 60px Syne')")
+    category=page.get_by_role("button",name="Languages & databases")
+    category.click()
+    assert category.get_attribute("aria-pressed")=="true"
+    category.click()
+    assert category.get_attribute("aria-pressed")=="false"
+    if os.environ.get("PORTFOLIO_SCREENSHOTS"):
+        page.evaluate("window.scrollTo(0,0)")
+        page.screenshot(path=f"/tmp/{width}.png", full_page=True)
+    page.close()

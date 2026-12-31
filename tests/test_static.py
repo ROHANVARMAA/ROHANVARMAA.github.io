@@ -23,7 +23,7 @@ def test_font_files_and_licenses():
     css=(ROOT/"assets/style.css").read_text()
     for filename in re.findall(r'url\(fonts/([^)]*)\)',css):
         assert (ROOT/"assets/fonts"/filename).read_bytes()[:4]==b"wOF2"
-    for family in ("inter","space-grotesk"):
+    for family in ("inter","space-grotesk","syne"):
         assert "SIL OPEN FONT LICENSE" in (ROOT/"assets/fonts"/(family+"-OFL.txt")).read_text()
 def test_metadata_and_resume():
     page=Page(); elements=page.elements

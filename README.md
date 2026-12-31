@@ -16,3 +16,12 @@ A responsive, static portfolio for an Information Sciences and Data Science stud
 Run `python -m http.server 8000` and visit `http://localhost:8000`. No build step or external services are required. The prior portfolio is preserved on the `archive/pre-portfolio-redesign` branch.
 
 For browser checks install Playwright and pytest, then run `pytest -q tests` (uses a local Chromium executable when available).
+
+## Interactive controls
+
+- Drag the graphic or use its slider. Select Helix to switch to Orbit.
+- Use Ctrl/⌘ + K to search sections and projects. Try “Spotify” or “camera”.
+- Select Hands free and Start camera on HTTPS or localhost. Show one hand for 650 ms. One finger goes home, two show projects, three open experience, four open contact and five advance through projects. Lower your hand between commands.
+- Press Escape, stop the camera or switch tabs to end tracking. Use the slider in the hands-free project card to preview the mappings without camera access.
+
+The interaction code lives in [studio.js](assets/studio.js) and [studio.css](assets/studio.css). The [gesture module](assets/hands/README.md) runs MediaPipe locally. The model and runtime load only after camera access is granted. To include the camera integration test, set VICTORY_Y4M to the absolute path of a YUV4MPEG2 video showing a steady two-finger pose. Chromium uses the file as a simulated webcam.

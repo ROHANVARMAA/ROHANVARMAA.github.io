@@ -60,7 +60,7 @@ function draw(){
  }).sort((a,b)=>a.z-b.z).forEach(s=>{
   ctx.font='bold '+(14+s.z*3)+'px Inter, sans-serif'
   ctx.textAlign='center'
-  ctx.fillStyle=s.index===active?'#ff5547':active!==-1?'#666':'rgba(255,255,255,'+(.72+s.z*.27)+')'
+  ctx.fillStyle=s.index===active?'#86e8c4':active!==-1?'#666':'rgba(255,255,255,'+(.72+s.z*.27)+')'
   ctx.fillText(s.text,s.x,s.y,90)
  })
 }

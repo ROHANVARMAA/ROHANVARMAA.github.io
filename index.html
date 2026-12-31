@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0a0a0a">
+  <meta name="theme-color" content="#0c1221">
   <title>Rohan Varma | Data Science &amp; Machine Learning</title>
   <meta name="description" content="Rohan Varma Gottumukkala — Information Sciences and Data Science student at UIUC. Explore music analytics, machine learning, research and data experience.">
   <link rel="canonical" href="https://rohanvarmaa.github.io/">
@@ -19,6 +19,8 @@
   <link rel="preload" href="assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Rohan Varma Gottumukkala","url":"https://rohanvarmaa.github.io/","affiliation":{"@type":"CollegeOrUniversity","name":"University of Illinois Urbana-Champaign"},"sameAs":["https://github.com/ROHANVARMAA","https://www.linkedin.com/in/rohanvarmagottumukkala/"],"knowsAbout":["Data science","Machine learning","Data analytics","Python"]}</script>
+  <link rel="stylesheet" href="assets/studio.css">
+  <script type="module" src="assets/studio.js"></script>
   <script src="assets/app.js" defer></script>
 </head>
 <body>
@@ -26,9 +28,10 @@
   <header class="header">
     <nav class="nav shell" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="Rohan Varma home"><span class="mark" aria-hidden="true">RV<span>.</span></span><span>Rohan<span class="brand-muted"> Varma</span></span></a>
+      <div class="utilities"><button id="quick" aria-label="Quick navigation" title="Quick navigation (Ctrl or Command + K)">⌘ K</button><button id="camera"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12V6a1.5 1.5 0 0 1 3 0v6-9a1.5 1.5 0 0 1 3 0v8-8a1.5 1.5 0 0 1 3 0v9-6a1.5 1.5 0 0 1 3 0v8l2-3a1.6 1.6 0 0 1 3 1l-4 7c-3 5-13 4-13-4z"/></svg><span>Hands free</span></button></div>
       <button class="menu-toggle" type="button" aria-controls="nav-links" aria-expanded="false" hidden>Menu <span aria-hidden="true">＋</span></button>
       <div id="nav-links" class="nav-links">
-        <a href="#experience">Experience</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a>
+        <a href="#work">Work</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
         <a class="nav-resume" href="ROHAN_RESUME.pdf">Resume <span aria-hidden="true">↗</span></a>
       </div>
     </nav>
@@ -38,40 +41,24 @@
       <div class="hero-content">
         <p class="eyebrow"><span class="dot"></span> Data Science &amp; Machine Learning</p>
         <h1 id="hero-title">Rohan<br><span>Varma</span><i>.</i></h1>
-        <div class="lead"><p class="intro">I study Information Sciences and Data Science at UIUC. I build tools to explore music, search collections and understand how models make predictions.</p>
-        <a class="jump" href="#work">View work <span aria-hidden="true">↘</span></a></div>
+        <p class="intro">I study Information Sciences and Data Science at UIUC. I build tools to discover music, explore code and search digital collections.</p>
+        <div class="hero-actions"><a class="button primary" href="#work">See my projects ↘</a><a class="button secondary" href="https://github.com/ROHANVARMAA">GitHub ↗</a></div>
+        <div class="location">Champaign, IL <span> / </span> UIUC ’27</div>
       </div>
+      <figure class="instrument"><canvas id="helix" aria-label="Draggable three-dimensional signal sculpture"></canvas>
+       <figcaption><button id="shape" title="Switch between helix and orbit">01 / Helix ⇄</button><label for="rotate">Drag to rotate</label><input type="range" min="0" max="360" value="32" id="rotate"></figcaption>
+      </figure>
     </section>
-    <div class="ticker" aria-hidden="true"><div><span>Machine learning <i>✦</i> Data science <i>✦</i> Information retrieval <i>✦</i> </span><span>Machine learning <i>✦</i> Data science <i>✦</i> Information retrieval <i>✦</i> </span></div></div>
-    <section class="section shell" id="experience" aria-labelledby="exp-title">
-      <div class="section-head"><div><p class="eyebrow">01 / Experience &amp; education</p><h2 id="exp-title">Experience<span class="accent">.</span></h2></div><p>Research, data pipelines and coursework at the intersection of information and computing.</p></div>
-      <div class="experience-grid">
-        <div class="timeline">
-          <article class="timeline-card"><div class="timeline-marker" aria-hidden="true"></div><div class="role-line"><span class="org">University of Illinois Urbana-Champaign</span><span class="date">Jan 2026 – May 2026</span></div><h3>Undergraduate Research Assistant</h3><p>Researched retrieval-augmented generation and graph-based approaches to improve information access in cultural heritage collections. Explored how structured data representations affect retrieval quality.</p><div class="tags"><span>Information retrieval</span><span>RAG</span><span>Knowledge graphs</span></div></article>
-          <article class="timeline-card"><div class="timeline-marker" aria-hidden="true"></div><div class="role-line"><span class="org">Food Forest AI</span><span class="date">May – Jul 2025</span></div><h3>Junior Data Analyst Intern</h3><p>Automated data ingestion and cleaning, organized multi-source datasets and helped define KPIs for market analysis. Structured indexing and taxonomies reduced search latency by 25%.</p><div class="tags"><span>Python</span><span>Data quality</span><span>Analytics</span></div></article>
-        </div>
-        <aside class="tile education-card"><div class="edu-accent" aria-hidden="true">I</div><p class="tile-label">Education</p><h3>University of Illinois<br>Urbana-Champaign</h3><p>B.S. Information Sciences + Data Science</p><p class="date">Expected May 2027</p><div class="divider"></div><h4>Relevant coursework</h4><p>Machine Learning · Data Science · Databases · Data Structures &amp; Algorithms · Research Design</p></aside>
-      </div>
-    </section>
-    <section class="section shell" id="about" aria-labelledby="about-title">
-      <div class="section-head"><div><p class="eyebrow">02 / About</p><h2 id="about-title">About me<span class="accent">.</span></h2></div></div>
-      <div class="about-grid">
-        <div class="tile about-copy"><p>I'm Rohan, an Information Sciences and Data Science student at UIUC with interests in AI/ML, analytics and information retrieval. I enjoy approaching a question through data, then finding a clear way to communicate what the results actually mean.</p><p>Outside academics, I enjoy playing and watching basketball. I also like city views — the Chicago skyline is a reminder to stay curious and keep growing.</p></div>
-        <figure class="photo-card"><img src="profile.jpg" alt="Chicago River surrounded by downtown skyscrapers under a blue sky" width="960" height="1280" loading="lazy"><figcaption>Chicago, Illinois</figcaption></figure>
-
-      </div>
-    </section>
-    <section class="section shell" id="skills" aria-labelledby="tech-title">
-    <div class="section-head"><div><p class="eyebrow">03 / Skills</p><h2 id="tech-title">Technical <span class="accent">toolkit.</span></h2></div><p>Choose a category to highlight the tools I use. Hover over the globe to pause it.</p></div>
-    <div class="toolbox"><div class="hero-visual" aria-hidden="true"><canvas id="signal-canvas"></canvas></div><article class="tile skills">
-
-          <div class="skill-row"><h4>Languages &amp; databases</h4><div class="tags"><span>Python</span><span>SQL / MySQL</span><span>Java</span><span>C / C++</span></div></div>
-          <div class="skill-row"><h4>Data science &amp; ML</h4><div class="tags"><span>Pandas</span><span>NumPy</span><span>scikit-learn</span><span>Matplotlib</span><span>Plotly</span></div></div>
-          <div class="skill-row"><h4>Tools</h4><div class="tags"><span>Git / GitHub</span><span>Streamlit</span><span>Excel</span><span>Linux</span></div></div>
-        </article></div></section>
+    <dialog id="palette" aria-label="Quick navigation"><header><b>Jump to</b><button data-close>Esc ×</button></header><input type="search" aria-label="Search destinations" placeholder="Search projects and sections…" autocomplete="off"><div></div></dialog>
+    <dialog id="consent" aria-labelledby="hand-title"><header><h3 id="hand-title">Hands-free mode</h3><button data-close>Close ×</button></header><p>Face one palm toward the camera. Hold a pose for 0.65 seconds, then lower your hand or make a fist to reset.</p>
+    <ol><li>Home</li><li>Projects</li><li>Experience</li><li>Contact</li><li>Next project</li></ol>
+    <p>The camera runs on this device. No video is recorded or sent. Switch tabs or press Escape to stop.</p><button class="button primary" id="startCam">Start camera</button></dialog>
+    <aside hidden id="tracker" aria-label="Gesture controls"><header><strong>Hands free</strong><button id="stopCam">Stop ×</button></header>
+    <video muted playsinline></video><progress max="1" value="0"></progress><b role="status">Starting…</b><p>1 Home · 2 Projects · 3 Experience<br>4 Contact · 5 Next project</p></aside>
     <section class="section shell" id="work" aria-labelledby="work-title">
-      <div class="section-head"><div><p class="eyebrow">04 / Projects</p><h2 id="work-title">Selected work<span class="accent">.</span></h2></div><p>Applied machine learning, exploratory analytics and data storytelling — from a deployed dashboard to university coursework.</p></div>
-      <div class="bento">
+      <div class="section-head"><div><p class="eyebrow">01 / Projects</p><h2 id="work-title">Selected work<span class="accent">.</span></h2></div><p>Try a live demo, explore the source or filter by subject.</p></div>
+      <div class="filters" aria-label="Filter projects"><button aria-pressed="true">All</button><button>Machine learning</button><button>Computer vision</button><button>Language tools</button><button>Coursework</button></div>
+      <div id="music" class="bento entry" data-category="Machine learning">
         <article class="tile project-main">
           <div class="project-top"><span class="project-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="status"><span class="dot"></span> Live demo</span></div>
           <h3>Music Intelligence Lab</h3>
@@ -107,7 +94,10 @@
           <details><summary>Data &amp; limitations <span aria-hidden="true">＋</span></summary><p>Free Music Archive metadata is licensed CC BY 4.0. Historical listens are not a future forecast. The local question interface uses TF-IDF retrieval and computed statistics, not a generative model.</p><a href="https://github.com/mdeff/fma">View dataset source <span aria-hidden="true">↗</span></a></details>
         </article>
       </div>
-      <article class="tile intelligenc-card" aria-labelledby="intelligenc-title">
+      <article id="vision" class="tile entry vision" data-category="Computer vision"><div><p class="eyebrow">Live demo / Computer vision</p><h3>Hands-free navigation</h3><p>Turn your webcam into a remote for this page. I use the angles between finger joints to detect a pose and a short hold to prevent repeated commands.</p><div class="tags"><span>MediaPipe</span><span>JavaScript</span><span>WebAssembly</span></div>
+      <div class="project-actions"><button class="button primary" id="tryHands">Try it here ↗</button><a class="button secondary" href="https://finger-counter-live-8352.carveddhole7.chatgpt.site/">Finger counter ↗</a><a href="https://github.com/ROHANVARMAA/ROHANVARMAA.github.io/tree/main/assets/hands">Source code ↗</a></div></div>
+      <div class="gestureLab"><div class="handIcon" aria-hidden="true"></div><strong id="previewPose">2 fingers · Projects</strong><input aria-label="Preview gesture" id="pose" type="range" min="1" max="5" value="2"><small>Preview without a camera</small></div></article>
+      <article id="briefing" data-category="Language tools" class="tile entry intelligenc-card" aria-labelledby="intelligenc-title">
         <div class="intelligenc-copy">
           <div class="academic-top"><span class="academic-icon video-icon" aria-hidden="true">▶</span><span class="tile-label">Personal project · AI-assisted prototype</span></div>
           <h3 id="intelligenc-title">Intelligenc<span class="accent">.</span></h3>
@@ -122,7 +112,7 @@
           <p class="flow-note">Designed to report missing captions rather than invent a summary.</p>
         </div>
       </article>
-      <section class="academic-work" aria-labelledby="academic-title">
+      <section id="academic" class="academic-work entry" data-category="Coursework" aria-labelledby="academic-title">
         <div class="academic-head"><h3 id="academic-title">Academic projects<span class="accent">.</span></h3><p>Selected coursework at UIUC.</p></div>
         <div class="academic-grid">
           <article class="tile academic-card">
@@ -152,8 +142,34 @@
         </div>
       </section>
     </section>
+    <section class="section shell" id="experience" aria-labelledby="exp-title">
+      <div class="section-head"><div><p class="eyebrow">02 / Experience &amp; education</p><h2 id="exp-title">Experience<span class="accent">.</span></h2></div><p>Research, data pipelines and coursework at the intersection of information and computing.</p></div>
+      <div class="experience-grid">
+        <div class="timeline">
+          <article class="timeline-card"><div class="timeline-marker" aria-hidden="true"></div><div class="role-line"><span class="org">University of Illinois Urbana-Champaign</span><span class="date">Jan 2026 – May 2026</span></div><h3>Undergraduate Research Assistant</h3><p>Researched retrieval-augmented generation and graph-based approaches to improve information access in cultural heritage collections. Explored how structured data representations affect retrieval quality.</p><div class="tags"><span>Information retrieval</span><span>RAG</span><span>Knowledge graphs</span></div></article>
+          <article class="timeline-card"><div class="timeline-marker" aria-hidden="true"></div><div class="role-line"><span class="org">Food Forest AI</span><span class="date">May – Jul 2025</span></div><h3>Junior Data Analyst Intern</h3><p>Automated data ingestion and cleaning, organized multi-source datasets and helped define KPIs for market analysis. Structured indexing and taxonomies reduced search latency by 25%.</p><div class="tags"><span>Python</span><span>Data quality</span><span>Analytics</span></div></article>
+        </div>
+        <aside class="tile education-card"><div class="edu-accent" aria-hidden="true">I</div><p class="tile-label">Education</p><h3>University of Illinois<br>Urbana-Champaign</h3><p>B.S. Information Sciences + Data Science</p><p class="date">Expected May 2027</p><div class="divider"></div><h4>Relevant coursework</h4><p>Machine Learning · Data Science · Databases · Data Structures &amp; Algorithms · Research Design</p></aside>
+      </div>
+    </section>
+    <section class="section shell" id="about" aria-labelledby="about-title">
+      <div class="section-head"><div><p class="eyebrow">03 / About</p><h2 id="about-title">About me<span class="accent">.</span></h2></div></div>
+      <div class="about-grid">
+        <div class="tile about-copy"><p>I'm Rohan, an Information Sciences and Data Science student at UIUC with interests in AI/ML, analytics and information retrieval. I enjoy approaching a question through data, then finding a clear way to communicate what the results actually mean.</p><p>Outside academics, I enjoy playing and watching basketball. I also like city views — the Chicago skyline is a reminder to stay curious and keep growing.</p></div>
+        <figure class="photo-card"><img src="profile.jpg" alt="Chicago River surrounded by downtown skyscrapers under a blue sky" width="960" height="1280" loading="lazy"><figcaption>Chicago, Illinois</figcaption></figure>
+
+      </div>
+    </section>
+    <section class="section shell" id="skills" aria-labelledby="tech-title">
+    <div class="section-head"><div><p class="eyebrow">04 / Skills</p><h2 id="tech-title">Technical <span class="accent">toolkit.</span></h2></div><p>Choose a category to highlight the tools I use. Hover over the globe to pause it.</p></div>
+    <div class="toolbox"><div class="hero-visual" aria-hidden="true"><canvas id="signal-canvas"></canvas></div><article class="tile skills">
+
+          <div class="skill-row"><h4>Languages &amp; databases</h4><div class="tags"><span>Python</span><span>SQL / MySQL</span><span>Java</span><span>C / C++</span></div></div>
+          <div class="skill-row"><h4>Data science &amp; ML</h4><div class="tags"><span>Pandas</span><span>NumPy</span><span>scikit-learn</span><span>Matplotlib</span><span>Plotly</span></div></div>
+          <div class="skill-row"><h4>Tools</h4><div class="tags"><span>Git / GitHub</span><span>Streamlit</span><span>Excel</span><span>Linux</span></div></div>
+        </article></div></section>
     <section class="section shell" id="contact" aria-labelledby="contact-title">
-      <div class="contact-tile"><div><p class="eyebrow">05 / Contact</p><h2 id="contact-title">Let's connect<span class="accent">.</span></h2><p>Interested in data science, machine learning and analytics opportunities.</p></div><div class="contact-actions"><a class="button primary" href="mailto:grohavarma@gmail.com">Email me <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://www.linkedin.com/in/rohanvarmagottumukkala/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button secondary" href="ROHAN_RESUME.pdf">Resume <span aria-hidden="true">↗</span></a></div></div>
+      <div class="contact-tile"><div><p class="eyebrow">05 / Contact</p><h2 id="contact-title">Let's connect<span class="accent">.</span></h2><p>Interested in data science, machine learning and analytics opportunities.</p></div><div class="contact-actions"><button class="button secondary" id="copyEmail">Copy email</button><a class="button primary" href="mailto:grohavarma@gmail.com">Email me <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://www.linkedin.com/in/rohanvarmagottumukkala/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button secondary" href="ROHAN_RESUME.pdf">Resume <span aria-hidden="true">↗</span></a></div></div>
     </section>
   </main>
   <footer class="footer shell"><span>© 2026 Rohan Varma Gottumukkala</span><span>Champaign, Illinois</span><a href="#home">Back to top ↑</a></footer>

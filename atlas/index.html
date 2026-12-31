@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Atlas — Code explorer</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <a href="../#atlas" class="back" aria-label="Back to portfolio" title="Back to portfolio">←</a>
+    <b
+      ><svg width="32" height="32" viewBox="0 0 32 32" fill="#80f1d3">
+        <path d="M1 28 15 3h5L6 28zm9 0L21 9l3 5-8 14zm10 0 6-10 6 10z" /></svg
+      >Atlas</b
+    ><span>/</span><i data-lucide="git-branch"></i
+    ><strong id="project">atlas / src</strong
+    ><button id="learn"><i data-lucide="book-open"></i>Study guide</button
+    ><button id="open"><i data-lucide="plus"></i>Import project</button>
+  </header>
+  <main>
+    <aside id="explorer">
+      <label>Project files <small id="total"></small></label>
+      <div class="search">
+        <i data-lucide="search"></i
+        ><input
+          type="search"
+          id="query"
+          placeholder="Find code…"
+          aria-label="Search files and code"
+        /><kbd>/</kbd>
+      </div>
+      <button id="ask">✦ Ask Atlas · AI search</button>
+      <button id="tour">Start a 3-step tour →</button>
+      <div id="files"></div>
+      <div class="summary">
+        <label>Project overview</label>
+        <div id="stats"></div>
+        <button id="download">
+          <i data-lucide="download"></i>Export graph
+        </button>
+      </div>
+    </aside>
+    <section>
+      <nav>
+        <i data-lucide="workflow"></i><strong>Dependency map</strong
+        ><button id="scope">Direct links</button
+        ><button id="expand" title="Expand map" aria-label="Expand map">
+          <i data-lucide="maximize-2"></i>
+        </button>
+      </nav>
+      <div class="canvas">
+        <div id="map"></div>
+        <div class="legend">
+          <span>Selected</span><span>Imports</span><span>Imported by</span>
+        </div>
+        <div class="tools">
+          <button id="minus" aria-label="Zoom out">−</button
+          ><button id="fit" title="Fit graph">Fit</button
+          ><button id="plus" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <nav class="source">
+        <i data-lucide="file-code"></i><strong id="filename"></strong
+        ><span id="lines"></span
+        ><button id="copy" aria-label="Copy source" title="Copy source">
+          <i data-lucide="copy"></i></button
+        ><button id="wide" aria-label="Expand code" title="Expand code">
+          <i data-lucide="maximize-2"></i>
+        </button>
+      </nav>
+      <pre id="code" tabindex="0"></pre>
+    </section>
+    <aside id="details"></aside>
+  </main>
+  <dialog>
+    <form method="dialog"><button style="float: right">Close</button></form>
+    <div id="content"></div>
+  </dialog>
+  <script defer src="atlas.js"></script>
+</html>

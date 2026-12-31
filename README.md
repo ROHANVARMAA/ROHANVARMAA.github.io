@@ -27,7 +27,7 @@ The interaction code lives in [studio.js](assets/studio.js) and [studio.css](ass
 
 ## Project explorer
 
-Each project has a working browser interaction and a build explanation. Atlas uses a sample graph, AirCue times a sample slide deck, and Intelligenc extracts sentences from a pasted transcript. These demos do not require access to private applications or API keys. The Music Intelligence Lab compares measured results, with a separate link to the full dashboard.
+Each project has a working browser interaction and a build explanation. Atlas opens the full [code explorer](atlas/) with its dependency map, guided tour, imports and on-device search. The separate quick example uses a five-file graph, AirCue times a sample slide deck, and Intelligenc extracts sentences from a pasted transcript. These demos do not require access to private applications or API keys. The Music Intelligence Lab compares measured results, with a separate link to the full dashboard.
 
 - [lab.js](assets/lab.js) handles the interactive examples and canvas artwork. [folio.css](assets/folio.css) contains the final visual theme. Bricolage Grotesque is locally hosted under its [OFL](assets/fonts/bricolage-OFL.txt).
 - [pointer.js](assets/pointer.js) maps a mirrored index fingertip to the screen. Select **Point & select** before starting the camera. Hold over a control for one second, move away to rearm it and close your hand to pause. Point at the upper or lower edge to scroll.

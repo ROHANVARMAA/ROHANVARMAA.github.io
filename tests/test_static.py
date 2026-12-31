@@ -16,7 +16,10 @@ def test_local_assets_and_anchors():
         for key in ('href','src'):
             value=a.get(key,'')
             if value.startswith('#'): assert value[1:] in ids
-            elif value and not urlparse(value).scheme: assert (ROOT/value).is_file(),value
+            elif value and not urlparse(value).scheme:
+                    path=ROOT/urlparse(value).path
+                    if path.is_dir(): path=path/"index.html"
+                    assert path.is_file(),value
     for t,a in page.elements:
         if t=='img': assert a.get('alt')
 def test_font_files_and_licenses():

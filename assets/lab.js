@@ -275,7 +275,7 @@ document.querySelectorAll(".entry").forEach((entry, i) => {
       )
         demo[id]();
     };
-  entry.querySelector(".art").onclick = () => entry.querySelector(".demo").click();
+  entry.querySelector(".art").onclick = () => entry.querySelector(".launch, .demo").click();
   const canvas = entry.querySelector("canvas"),
     c = canvas.getContext("2d");
   canvas.width = 660;

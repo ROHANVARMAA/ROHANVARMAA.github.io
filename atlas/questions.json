@@ -1,0 +1,12 @@
+[
+ ["Where do we download repository contents from GitHub?", "src/importer.js"],
+ ["How are cyclic dependencies prevented from looping forever?", "src/graph.js"],
+ ["Where does the diagram draw connecting arrows?", "src/map.js"],
+ ["Where are Python classes and functions identified?", "src/python.js"],
+ ["How do we prevent HTML markup in source from rendering?", "src/view.js"],
+ ["Which code scores rare words in a file?", "src/search.js"],
+ ["How do we turn words into token IDs?", "src/encoder.js"],
+ ["Where are vectors compared to the query?", "src/retrieval.js"],
+ ["Where does the app react to a keyboard shortcut?", "src/main.js"],
+ ["Which file reads JavaScript syntax trees?", "src/parser.js"]
+]

@@ -379,3 +379,15 @@ dialog {
 .entry .art:focus-visible {
   outline: 2px solid var(--accent);
 }
+.links .launch {
+  color:var(--bg);background:var(--accent);border-radius:30px;padding:13px 18px;font-weight:700;
+}
+.links .launch:hover {background:var(--text);color:var(--bg)}
+#atlas .demo {background:transparent;color:var(--text)}
+#atlas .demo:hover {border-color:var(--accent)}
+#preview {position:relative}
+#preview video,#preview canvas {display:block;width:100%;height:150px;object-fit:contain;transform:scaleX(-1)}
+#tracker #preview video {height:150px;object-fit:contain}
+#preview canvas {position:absolute;inset:0;pointer-events:none}
+#preview output:not(:empty){position:absolute;top:6px;left:6px;font:bold 24px/1.3 monospace;color:#0b0c10;background:var(--accent);border-radius:8px;padding:2px 9px}
+@media(max-width:740px){#tracker #preview video,#preview canvas{height:108px}}

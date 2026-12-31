@@ -86,3 +86,31 @@ def test_dwell(browser_and_url):
     }""")
     assert page.locator("#role span").inner_text()=="Data Engineering"
     page.close()
+
+@pytest.mark.parametrize("width",[390,1440])
+def test_atlas(browser_and_url,width):
+    browser,url=browser_and_url
+    page=open_page(browser,url,width,900)
+    page.set_default_timeout(10000)
+    errors=[]
+    page.on("pageerror",lambda e:errors.append(str(e)))
+    page.locator("#atlas .launch" if width==390 else "#atlas .art").click()
+    page.locator("#files button").first.wait_for()
+    assert page.url.endswith("/atlas/")
+    assert page.locator("#files button").count()>=10
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.locator("#tour").click()
+    page.locator("#exitLesson").click()
+    page.locator("#query").fill("parser.js")
+    page.locator("#files button").first.click()
+    assert "parser.js" in page.locator("#filename").inner_text()
+    page.locator("#ask").click()
+    page.locator("#suggest button").first.click()
+    page.locator("#conversation").filter(has_text="Atlas").wait_for()
+    page.keyboard.press("Escape")
+    page.locator("#open").click()
+    page.locator("#demo").click()
+    page.locator(".back").click()
+    page.wait_for_url("**/#atlas")
+    assert not errors,errors
+    page.close()

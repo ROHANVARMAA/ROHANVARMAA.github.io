@@ -212,6 +212,35 @@ let session = 0,
   stream,
   raf,
   model;
+const overlay = $("#preview canvas"),
+  counter = $("#preview output");
+function showHand(points, up) {
+  const ctx = overlay.getContext("2d");
+  if (
+    video.videoWidth &&
+    (overlay.width !== video.videoWidth || overlay.height !== video.videoHeight)
+  ) {
+    overlay.width = video.videoWidth;
+    overlay.height = video.videoHeight;
+  }
+  ctx.clearRect(0, 0, overlay.width, overlay.height);
+  if (!points) return;
+  const x = (i) => points[i].x * overlay.width,
+    y = (i) => points[i].y * overlay.height;
+  for (const [i, tip] of [4, 8, 12, 16, 20].entries()) {
+    ctx.strokeStyle = up[i] ? "#71e9ff" : "#ffffff88";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(x(tip - 3), y(tip - 3));
+    for (let j = tip - 2; j <= tip; j++) ctx.lineTo(x(j), y(j));
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(x(tip), y(tip), up[i] ? 10 : 6, 0, Math.PI * 2);
+    ctx.fillStyle = up[i] ? "#71e9ff" : "#2c3543";
+    ctx.fill();
+    ctx.stroke();
+  }
+}
 let pointer = false;
 const guide = $("#tracker p").innerHTML;
 for (const id of ["countMode", "pointerMode"]) {
@@ -225,6 +254,8 @@ for (const id of ["countMode", "pointerMode"]) {
 }
 function stop(error) {
   resetPointer();
+  showHand(null);
+  counter.textContent = "";
   session++;
   cancelAnimationFrame(raf);
   stream?.getTracks().forEach((t) => t.stop());
@@ -308,21 +339,28 @@ $("#startCam").onclick = async () => {
           last = video.currentTime;
           const result = model.detectForVideo(video, now);
           const p = result.worldLandmarks[0];
+          const up = p ? fingers(p) : [];
+          showHand(p ? result.landmarks[0] : null, up);
           if (pointer) {
             status.textContent = point(
-              p && fingers(p)[1] ? result.landmarks[0][8] : null,
+              up[1] ? result.landmarks[0][8] : null,
               now,
             );
           } else {
-            const n = p ? fingers(p).filter(Boolean).length : 0;
+            const n = up.filter(Boolean).length;
             const state = gate(n, now);
+            counter.textContent = p ? String(state.count || n) : "–";
             status.textContent = state.locked
               ? "Lower your hand"
-              : n
-                ? "Hold · " + labels[n]
-                : "Show one hand";
+              : !p
+                ? "Show one hand"
+                : !n
+                  ? "Ready · Raise your fingers"
+                  : state.count !== n
+                    ? "Hold steady…"
+                    : "Hold · " + labels[state.count];
             $("#tracker progress").value = state.progress;
-            if (state.fire && !$("dialog[open]")) go(n);
+            if (state.fire && !$("dialog[open]")) go(state.count);
           }
         }
         raf = requestAnimationFrame(tick);

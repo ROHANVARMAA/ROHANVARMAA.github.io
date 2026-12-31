@@ -1,0 +1,381 @@
+@font-face {
+  font-family: Bricolage;
+  src: url(fonts/bricolage.ttf);
+  font-weight: 600;
+  font-display: swap;
+}
+:root {
+  --bg: #0b0c10;
+  --panel: #13151b;
+  --panel2: #1b1d23;
+  --text: #ece7dd;
+  --muted: #b8b6ae;
+  --accent: #77e3fa;
+  --hot: #ff7047;
+  --line: #303136;
+  --purple: var(--hot);
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+.header {
+  background: #0b0c10f5;
+}
+#camera,
+.secondary,
+.menu-toggle,
+#quick {
+  background: transparent;
+  border-color: #45464c;
+  color: var(--text);
+}
+#camera svg,
+.interests button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.nav .brand .mark span,
+.hero h1 i,
+.accent {
+  color: var(--hot);
+}
+.nav-links a,
+.eyebrow,
+.location,
+.entry small,
+.stack,
+.entry .art span,
+#lab small {
+  font:
+    12px/1.55 ui-monospace,
+    monospace;
+  letter-spacing: 0.06em;
+}
+.nav-links a {
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.hero {
+  min-height: min(84svh, 850px);
+}
+.hero h1 {
+  font-size: min(7.2vw, 96px);
+  text-transform: uppercase;
+  line-height: 0.93;
+  letter-spacing: -0.065em;
+}
+.hero h1 span {
+  color: #999ba6;
+}
+.hero .eyebrow {
+  color: var(--muted);
+}
+#role {
+  font:
+    600 clamp(22px, 2vw, 31px) Bricolage,
+    sans-serif;
+  color: var(--accent);
+  letter-spacing: -0.035em;
+  margin-bottom: 13px;
+  text-align: left;
+}
+.hero .intro {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 475px;
+}
+.hero .instrument {
+  background:
+    radial-gradient(ellipse at 64% 48%, #ff56220b, transparent 55%),
+    radial-gradient(ellipse at 33% 52%, #6fe3ff0d, transparent 57%);
+}
+.primary,
+.demo {
+  background: var(--text);
+  color: var(--bg);
+}
+.primary:hover,
+.demo:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+button,
+a,
+summary {
+  transition:
+    background-color 0.18s,
+    color 0.18s,
+    transform 0.18s,
+    border-color 0.18s;
+}
+button:not(:disabled):active,
+.button:active {
+  transform: scale(0.96);
+}
+.links a:hover,
+.build:hover,
+summary:hover,
+#role:hover,
+.nav-links a:hover {
+  color: var(--hot);
+}
+.tags span,
+.status,
+.edu-accent {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--line);
+}
+.entry {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 5%;
+  padding: 44px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+  scroll-margin-top: 95px;
+}
+.entry .art {
+  background: linear-gradient(130deg, #181b22, #101116);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.art canvas {
+  display: block;
+  width: 100%;
+  transition: transform 0.5s;
+}
+.entry:hover canvas {
+  transform: scale(1.07) rotate(-3deg);
+}
+.entry .art span {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.entry small,
+#lab small {
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.entry h3,
+#lab h3,
+.interests h3 {
+  font:
+    600 clamp(28px, 3vw, 46px) / 1.06 Bricolage,
+    sans-serif;
+  letter-spacing: -0.045em;
+  margin: 8px 0 15px;
+}
+.entry p,
+.interests p,
+#lab p,
+.about-copy p {
+  color: var(--muted);
+  line-height: 1.65;
+  max-width: 64ch;
+}
+.stack {
+  margin: 14px 0 20px;
+  color: #aaaab0;
+  letter-spacing: 0;
+}
+.links,
+.options,
+.modes,
+.interests div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.links,
+.links button,
+.demo,
+.options button,
+.modes button,
+.interests button {
+  font:
+    500 13px Inter,
+    sans-serif;
+}
+.demo,
+.modes button,
+.options button,
+.interests button {
+  padding: 11px 16px;
+  border-radius: 32px;
+  border: 1px solid var(--line);
+}
+.how,
+.entry details {
+  margin-top: 18px;
+}
+.how p {
+  padding-left: 16px;
+  border-left: 2px solid var(--hot);
+  margin-bottom: 18px;
+}
+.entry summary {
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--muted);
+}
+.entry details a {
+  color: var(--accent);
+}
+.about-grid {
+  gap: 6%;
+  align-items: start;
+}
+.about-copy p:first-child {
+  font:
+    600 clamp(24px, 2.4vw, 36px) / 1.25 Bricolage,
+    sans-serif;
+  color: var(--text);
+  letter-spacing: -0.025em;
+}
+.interests div,
+.options,
+.modes {
+  gap: 7px;
+  margin: 18px 0;
+}
+.interests button[aria-pressed="true"],
+.options button[aria-pressed="true"],
+.modes button[aria-pressed="true"],
+.options button:hover,
+.interests button:hover,
+.modes button:hover {
+  background: #19353d;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.skill-row:has([aria-pressed="true"]) .tags span {
+  color: var(--accent);
+  border-color: #40717c;
+}
+dialog,
+#tracker {
+  background: var(--panel);
+  border-color: #434449;
+}
+dialog {
+  overflow: auto;
+  max-height: 89svh;
+}
+#lab {
+  width: min(92%, 630px);
+}
+#lab output,
+#lab textarea {
+  display: block;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 18px;
+  font: 14px/1.65 monospace;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin: 14px 0;
+  color: var(--text);
+  width: 100%;
+}
+#lab output div {
+  margin-top: 12px;
+}
+#lab output div:after {
+  display: block;
+  content: "";
+  background: var(--accent);
+  width: var(--w);
+  height: 5px;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+#lab button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#cursor {
+  pointer-events: none;
+  position: fixed;
+  z-index: 9999;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle, #fff 0 12%, #13151b88 15% 52%, transparent 53%),
+    conic-gradient(var(--hot) var(--arc), #7feeff88 0);
+}
+.aim {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .entry {
+    grid-template-columns: 28% 1fr;
+    gap: 4%;
+  }
+  .hero .intro {
+    font-size: 15px;
+  }
+}
+@media (max-width: 740px) {
+  .hero {
+    min-height: auto;
+    padding-top: 40px;
+  }
+  .hero h1 {
+    font-size: min(13.3vw, 87px);
+  }
+  .entry,
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .entry {
+    padding: 30px 0;
+  }
+  .art canvas {
+    max-height: 210px;
+    object-fit: contain;
+  }
+  .hero-actions .button {
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+  .links {
+    gap: 16px;
+  }
+  .instrument {
+    max-width: 340px;
+  }
+  .nav-links a {
+    font-size: 12px;
+  }
+  #lab {
+    padding: 17px;
+  }
+  .modes button {
+    padding: 10px;
+  }
+  .hero .instrument figcaption {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entry:hover canvas {
+    transform: none;
+  }
+}
+.entry .art {
+  width: 100%;
+}
+.entry .art:focus-visible {
+  outline: 2px solid var(--accent);
+}

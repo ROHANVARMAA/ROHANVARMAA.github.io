@@ -11,6 +11,7 @@ def test_shortcuts_and_filters(browser_and_url):
     assert not page.locator("#palette").is_visible()
     page.get_by_role("button",name="Computer vision",exact=True).click()
     assert not page.locator("#music").is_visible()
+    page.locator("#vision .build").click()
     page.locator("#pose").press("End")
     assert "Next project" in page.locator("#previewPose").inner_text()
     page.locator("#shape").click()
@@ -40,3 +41,48 @@ def test_gesture(browser_and_url):
     finally:
         print(page.locator("#tracker").text_content())
         browser.close()
+
+@pytest.mark.parametrize("width",[390,1440])
+def test_demos(browser_and_url,width):
+    browser,url=browser_and_url
+    page=open_page(browser,url,width,900)
+    page.set_default_timeout(5000)
+    errors=[]
+    page.on("pageerror",lambda e:errors.append(str(e)))
+    page.locator("#heroCam").click()
+    page.locator("#pointerMode").click()
+    assert page.locator("#pointGuide").is_visible()
+    page.keyboard.press("Escape")
+    for card in page.locator(".entry").all():
+        card.locator(".build").click()
+        assert card.locator(".how").is_visible()
+        card.locator(".build").click()
+        if card.get_attribute("id")=="vision":
+            continue
+        card.locator(".demo").click()
+        page.locator("#play button").first.wait_for()
+        for button in page.locator("#play button").all():
+            if button.is_enabled():
+                button.click()
+        output=page.locator("#play output").inner_text()
+        assert output and "NaN" not in output
+        assert page.locator("#lab").evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+        page.locator("#lab [data-close]").click()
+    for button in page.locator(".interests button").all():
+        button.click()
+        assert button.get_attribute("aria-pressed")=="true"
+    assert not errors,errors
+    page.close()
+
+def test_dwell(browser_and_url):
+    browser,url=browser_and_url
+    page=open_page(browser,url,1280,900)
+    page.evaluate("""async () => {
+        const {point,resetPointer}=await import('./assets/pointer.js')
+        const r=document.querySelector('#role').getBoundingClientRect()
+        const finger={x:1-(.18+.64*(r.left+r.width/2)/innerWidth),y:.18+.64*(r.top+r.height/2)/innerHeight}
+        for (const time of [0,500,1100,2500])point(finger,time)
+        resetPointer()
+    }""")
+    assert page.locator("#role span").inner_text()=="Data Engineering"
+    page.close()

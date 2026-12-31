@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0c1221">
+  <meta name="theme-color" content="#0b0c10">
   <title>Rohan Varma | Data Science &amp; Machine Learning</title>
   <meta name="description" content="Rohan Varma Gottumukkala — Information Sciences and Data Science student at UIUC. Explore music analytics, machine learning, research and data experience.">
   <link rel="canonical" href="https://rohanvarmaa.github.io/">
@@ -12,8 +12,6 @@
   <meta property="og:title" content="Rohan Varma | Data Science &amp; Machine Learning">
   <meta property="og:description" content="Projects, research experience and technical skills from Rohan Varma, a UIUC Information Sciences and Data Science student.">
   <meta property="og:url" content="https://rohanvarmaa.github.io/">
-  <meta property="og:image" content="https://rohanvarmaa.github.io/profile.jpg">
-  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,6 +20,8 @@
   <link rel="stylesheet" href="assets/studio.css">
   <script type="module" src="assets/studio.js"></script>
   <script src="assets/app.js" defer></script>
+<link rel="stylesheet" href="assets/folio.css">
+  <script type="module" src="assets/lab.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -39,108 +39,65 @@
   <main id="main">
     <section class="hero shell" id="home" aria-labelledby="hero-title">
       <div class="hero-content">
-        <p class="eyebrow"><span class="dot"></span> Data Science &amp; Machine Learning</p>
+        <p class="eyebrow"><span class="dot"></span> Champaign, IL &nbsp; / &nbsp; UIUC ’27</p>
         <h1 id="hero-title">Rohan<br><span>Varma</span><i>.</i></h1>
-        <p class="intro">I study Information Sciences and Data Science at UIUC. I build tools to discover music, explore code and search digital collections.</p>
-        <div class="hero-actions"><a class="button primary" href="#work">See my projects ↘</a><a class="button secondary" href="https://github.com/ROHANVARMAA">GitHub ↗</a></div>
-        <div class="location">Champaign, IL <span> / </span> UIUC ’27</div>
+        <button id="role" title="Explore my interests" aria-label="Cycle through interests"><span>AI &amp; Machine Learning</span> ↻</button>
+        <p class="intro">I study Information Sciences and Data Science at UIUC. I like building things you can try, from music discovery tools to a website you can control with your hand.</p>
+        <div class="hero-actions"><a class="button primary" href="#work">Explore projects ↓</a><button class="button secondary" id="heroCam">Try hands free ↗</button></div>
       </div>
       <figure class="instrument"><canvas id="helix" aria-label="Draggable three-dimensional signal sculpture"></canvas>
        <figcaption><button id="shape" title="Switch between helix and orbit">01 / Helix ⇄</button><label for="rotate">Drag to rotate</label><input type="range" min="0" max="360" value="32" id="rotate"></figcaption>
       </figure>
     </section>
     <dialog id="palette" aria-label="Quick navigation"><header><b>Jump to</b><button data-close>Esc ×</button></header><input type="search" aria-label="Search destinations" placeholder="Search projects and sections…" autocomplete="off"><div></div></dialog>
-    <dialog id="consent" aria-labelledby="hand-title"><header><h3 id="hand-title">Hands-free mode</h3><button data-close>Close ×</button></header><p>Face one palm toward the camera. Hold a pose for 0.65 seconds, then lower your hand or make a fist to reset.</p>
-    <ol><li>Home</li><li>Projects</li><li>Experience</li><li>Contact</li><li>Next project</li></ol>
+    <dialog id="consent" aria-labelledby="hand-title"><header><h3 id="hand-title">Hands-free mode</h3><button data-close>Close ×</button></header><p>Choose how to navigate.</p><div class="modes"><button aria-pressed="true" id="countMode">Finger shortcuts</button><button aria-pressed="false" id="pointerMode">Point &amp; select</button></div><div id="counts"><p>Hold for 0.65 seconds. Make a fist or lower your hand between commands.</p>
+    <ol><li>Home</li><li>Projects</li><li>Experience</li><li>Contact</li><li>Next project</li></ol></div><p id="pointGuide" hidden>Move your index finger to steer. Rest on a button for one second to select it. Point at the top or bottom edge to scroll. Make a fist to pause.</p>
     <p>The camera runs on this device. No video is recorded or sent. Switch tabs or press Escape to stop.</p><button class="button primary" id="startCam">Start camera</button></dialog>
-    <aside hidden id="tracker" aria-label="Gesture controls"><header><strong>Hands free</strong><button id="stopCam">Stop ×</button></header>
+    <div id="cursor" hidden></div><aside hidden id="tracker" aria-label="Gesture controls"><header><strong>Hands free</strong><button id="stopCam">Stop ×</button></header>
     <video muted playsinline></video><progress max="1" value="0"></progress><b role="status">Starting…</b><p>1 Home · 2 Projects · 3 Experience<br>4 Contact · 5 Next project</p></aside>
     <section class="section shell" id="work" aria-labelledby="work-title">
       <div class="section-head"><div><p class="eyebrow">01 / Projects</p><h2 id="work-title">Selected work<span class="accent">.</span></h2></div><p>Try a live demo, explore the source or filter by subject.</p></div>
-      <div class="filters" aria-label="Filter projects"><button aria-pressed="true">All</button><button>Machine learning</button><button>Computer vision</button><button>Language tools</button><button>Coursework</button></div>
-      <div id="music" class="bento entry" data-category="Machine learning">
-        <article class="tile project-main">
-          <div class="project-top"><span class="project-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="status"><span class="dot"></span> Live demo</span></div>
-          <h3>Music Intelligence Lab</h3>
-          <p>An interactive music analytics and discovery dashboard built with AI-assisted development. Explore listening patterns, compare ML models and find similar tracks across licensed Free Music Archive metadata.</p>
-          <div class="tags" aria-label="Technologies"><span>Python</span><span>scikit-learn</span><span>Streamlit</span><span>Plotly</span></div>
-          <div class="project-actions"><a class="button primary" href="https://rohan-music-intelligence.streamlit.app/">Open dashboard <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/ROHANVARMAA/spotify-music-intelligence-dashboard">Source code <span aria-hidden="true">↗</span></a></div>
-          <div class="catalog-stats" aria-label="Catalog statistics">
-            <div><strong>8,000</strong><span>Tracks</span></div><div><strong>2,309</strong><span>Artists</span></div><div><strong>8</strong><span>Genres</span></div>
-          </div>
-        </article>
-        <article class="tile evaluation">
-          <p class="tile-label">Regression evaluation</p>
-          <h3><span class="big-number">20.2<span>%</span></span><span class="metric-desc">lower held-out MAE</span></h3>
-          <p class="small-copy">Ridge regression vs. median baseline, on log historical listens.</p>
-          <div class="bar-chart" aria-label="Held-out mean absolute log error: baseline 0.732 and ridge regression 0.584">
-            <div class="bar-label"><span>Median baseline</span><strong>0.732</strong></div><div class="bar-track"><div class="bar baseline" style="--value:73.2%"></div></div>
-            <div class="bar-label"><span>Ridge regression</span><strong>0.584</strong></div><div class="bar-track"><div class="bar mint" style="--value:58.4%"></div></div>
-            <div class="scale"><span>0</span><span>1.0</span></div>
-          </div>
-          <p class="footnote">1,711 test tracks from unseen artists. Lower error is better.</p>
-        </article>
-        <article class="tile retrieval">
-          <p class="tile-label">Recommendation benchmark</p>
-          <h3>Audio-based discovery</h3>
-          <div class="retrieval-row"><div><strong>24.7%</strong><span>Nearest neighbors</span></div><span class="versus">vs.</span><div><strong>12.2%</strong><span>Random baseline</span></div></div>
-          <div class="compare-bars" aria-hidden="true"><div class="bar-track"><div style="--value:24.7%"></div></div><div class="bar-track"><div style="--value:12.2%"></div></div></div><div class="scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
-          <p class="footnote">Same-genre fraction in top 10; a proxy for similarity, not personalized relevance.</p>
-        </article>
-        <article class="tile methodology">
-          <p class="tile-label">Methodology</p>
-          <h3>Evaluation that can be reproduced.</h3>
-          <ul class="checklist"><li>Artist-disjoint train / validation / test split</li><li>Baseline comparisons and error analysis</li><li>11 passing automated tests</li></ul>
-          <details><summary>Data &amp; limitations <span aria-hidden="true">＋</span></summary><p>Free Music Archive metadata is licensed CC BY 4.0. Historical listens are not a future forecast. The local question interface uses TF-IDF retrieval and computed statistics, not a generative model.</p><a href="https://github.com/mdeff/fma">View dataset source <span aria-hidden="true">↗</span></a></details>
-        </article>
-      </div>
-      <article id="vision" class="tile entry vision" data-category="Computer vision"><div><p class="eyebrow">Live demo / Computer vision</p><h3>Hands-free navigation</h3><p>Turn your webcam into a remote for this page. I use the angles between finger joints to detect a pose and a short hold to prevent repeated commands.</p><div class="tags"><span>MediaPipe</span><span>JavaScript</span><span>WebAssembly</span></div>
-      <div class="project-actions"><button class="button primary" id="tryHands">Try it here ↗</button><a class="button secondary" href="https://finger-counter-live-8352.carveddhole7.chatgpt.site/">Finger counter ↗</a><a href="https://github.com/ROHANVARMAA/ROHANVARMAA.github.io/tree/main/assets/hands">Source code ↗</a></div></div>
-      <div class="gestureLab"><div class="handIcon" aria-hidden="true"></div><strong id="previewPose">2 fingers · Projects</strong><input aria-label="Preview gesture" id="pose" type="range" min="1" max="5" value="2"><small>Preview without a camera</small></div></article>
-      <article id="briefing" data-category="Language tools" class="tile entry intelligenc-card" aria-labelledby="intelligenc-title">
-        <div class="intelligenc-copy">
-          <div class="academic-top"><span class="academic-icon video-icon" aria-hidden="true">▶</span><span class="tile-label">Personal project · AI-assisted prototype</span></div>
-          <h3 id="intelligenc-title">Intelligenc<span class="accent">.</span></h3>
-          <p>A YouTube-to-briefing application designed to transform video transcripts into structured, timestamped summaries, chapter walkthroughs and key takeaways, with a saved library and PDF export.</p>
-          <div class="tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Gemini API</span><span>Prisma</span><span>SQLite</span></div>
-          <p class="prototype-note">Local prototype; public deployment and runtime verification are not yet available.</p>
-        </div>
-        <div class="intelligenc-flow" aria-label="Documented application workflow">
-          <div class="flow-step"><span>01</span><div><strong>Video URL</strong><p>Retrieve available captions and metadata.</p></div></div>
-          <div class="flow-step"><span>02</span><div><strong>Structured briefing</strong><p>Gemini-based summarization with real timecodes.</p></div></div>
-          <div class="flow-step"><span>03</span><div><strong>Personal library</strong><p>Save briefings and export readable PDFs.</p></div></div>
-          <p class="flow-note">Designed to report missing captions rather than invent a summary.</p>
-        </div>
-      </article>
-      <section id="academic" class="academic-work entry" data-category="Coursework" aria-labelledby="academic-title">
-        <div class="academic-head"><h3 id="academic-title">Academic projects<span class="accent">.</span></h3><p>Selected coursework at UIUC.</p></div>
-        <div class="academic-grid">
-          <article class="tile academic-card">
-            <div class="academic-top"><span class="academic-icon sports-icon" aria-hidden="true">↗</span><span class="tile-label">IS 357 · Data storytelling</span></div>
-            <h4>NBA Player Performance Analysis</h4>
-            <p>Compared scoring, playmaking, rebounding and shooting efficiency in the 2024–25 season. Built a six-chart dashboard and analyzed 352 players after applying a 40-game minimum.</p>
-            <div class="academic-insight"><strong>0.73</strong><span>Points–assists correlation among filtered players; not a causal result.</span></div>
-            <div class="tags"><span>Python</span><span>pandas</span><span>Matplotlib</span><span>Seaborn</span></div>
-            <a class="academic-link" href="https://github.com/Data-Dunkers/data/blob/main/NBA/player/nba_player_stats_2024-2025.csv">View dataset <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="tile academic-card">
-            <div class="academic-top"><span class="academic-icon books-icon" aria-hidden="true">≋</span><span class="tile-label">IS 310 · Exploratory analysis</span></div>
-            <h4>Book Ratings &amp; Bestseller Popularity</h4>
-            <p>Cleaned and joined Goodreads and New York Times bestseller data, then visualized rating distributions, genres and trends to explore how readership ratings relate to popularity.</p>
-            <div class="academic-insight"><strong>3.8–4.2</strong><span>Reported concentration of book ratings in the analysis.</span></div>
-            <div class="tags"><span>Python</span><span>pandas</span><span>Altair</span><span>Jupyter</span></div>
-            <a class="academic-link" href="https://github.com/ROHANVARMAA/is310-coding-assignments/tree/main/pandas-eda">View notebook &amp; findings <span aria-hidden="true">↗</span></a>
-          </article>
-          <article class="tile academic-card">
-            <div class="academic-top"><span class="academic-icon dataset-icon" aria-hidden="true">▦</span><span class="tile-label">IS 310 · Data collection</span></div>
-            <h4>Music Mood &amp; Theme Dataset</h4>
-            <p>Created and documented a small music dataset with manually assigned mood, theme and energy categories, highlighting the subjectivity of qualitative labels.</p>
-            <div class="academic-insight"><strong>75</strong><span>Songs annotated across seven metadata fields.</span></div>
-            <div class="tags"><span>Data labeling</span><span>Excel</span><span>CSV</span></div>
-            <a class="academic-link" href="https://github.com/ROHANVARMAA/is310-coding-assignments/tree/main/music_dataset">View dataset &amp; documentation <span aria-hidden="true">↗</span></a>
-          </article>
-        </div>
-      </section>
+      <div class="filters" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Developer tools</button><button aria-pressed="false">Machine learning</button><button aria-pressed="false">Computer vision</button><button aria-pressed="false">Language tools</button><button aria-pressed="false">Coursework</button></div><article class="entry" id="atlas" data-category="Developer tools">
+ <button class="art" aria-label="Try Atlas"><!-- Project preview --><canvas aria-hidden="true"></canvas><span>01 / 08</span></button>
+ <div class="story"><small>Developer tools</small><h3>Atlas</h3><p>What breaks if I change this file? I built Atlas to trace imports and show how a change travels through a codebase.</p><div class="stack">JavaScript · Python · Graph search</div>
+ <div class="links"><button class="demo" >Live demo ↗</button><button class="build" aria-expanded="false" aria-controls="how-atlas">How I built it ＋</button><a href="https://github.com/ROHANVARMAA/ROHANVARMAA.github.io/blob/main/assets/lab.js">Demo code <span aria-hidden="true">↗</span></a></div>
+ <div id="how-atlas" class="how" hidden><p>I map each import to the file it references, reverse those links and search outward one step at a time. The demo uses a small example so you can follow each path by hand.</p></div>
+ </div></article><article class="entry" id="music" data-category="Machine learning">
+ <button class="art" aria-label="Try Music Intelligence Lab"><!-- Project preview --><canvas aria-hidden="true"></canvas><span>02 / 08</span></button>
+ <div class="story"><small>Machine learning</small><h3>Music Intelligence Lab</h3><p>Can audio features help you find similar music? I tested that question on 8,000 tracks from 2,309 artists across eight genres.</p><div class="stack">Python · scikit-learn · Streamlit · Plotly</div>
+ <div class="links"><button class="demo" >Live demo ↗</button><button class="build" aria-expanded="false" aria-controls="how-music">How I built it ＋</button><a href="https://rohan-music-intelligence.streamlit.app/">Open dashboard <span aria-hidden="true">↗</span></a><a href="https://github.com/ROHANVARMAA/spotify-music-intelligence-dashboard">Source code <span aria-hidden="true">↗</span></a></div>
+ <div id="how-music" class="how" hidden><p>I kept artists separate across splits so the model had to handle music by people it hadn’t seen. On 1,711 test tracks, Ridge reduced mean absolute log error by 20.2%, from 0.732 to 0.584. The top ten matches shared a genre 24.7% of the time versus 12.2% for random picks. I also compared nearest neighbors with random picks. The project includes 11 passing tests.</p></div>
+ <details><summary>Data &amp; limitations <span aria-hidden="true">＋</span></summary><p>Free Music Archive metadata is licensed CC BY 4.0. Historical listens are not a future forecast. The local question interface uses TF-IDF retrieval and computed statistics, not a generative model.</p><a href="https://github.com/mdeff/fma">View dataset source <span aria-hidden="true">↗</span></a></details></div></article><article class="entry" id="vision" data-category="Computer vision">
+ <button class="art" aria-label="Try Hands-free navigation"><!-- Project preview --><canvas aria-hidden="true"></canvas><span>03 / 08</span></button>
+ <div class="story"><small>Computer vision</small><h3>Hands-free navigation</h3><p>I wanted to browse a page without reaching for the mouse. Try finger shortcuts or steer a cursor with your index finger.</p><div class="stack">MediaPipe · JavaScript · WebAssembly</div>
+ <div class="links"><button class="demo" id="tryHands">Try camera ↗</button><button class="build" aria-expanded="false" aria-controls="how-vision">How I built it ＋</button><a href="https://finger-counter-live-8352.carveddhole7.chatgpt.site/">Finger counter <span aria-hidden="true">↗</span></a><a href="https://github.com/ROHANVARMAA/ROHANVARMAA.github.io/blob/main/assets/studio.js">Source code <span aria-hidden="true">↗</span></a></div>
+ <div id="how-vision" class="how" hidden><p>MediaPipe estimates 21 hand landmarks. Joint angles tell me which fingers are up. A short hold and release prevent repeat jumps. In pointer mode I smooth the fingertip position before checking which button is underneath.</p><div class="gestureLab"><div class="handIcon" aria-hidden="true"></div><strong id="previewPose">2 fingers · Projects</strong><input aria-label="Preview gesture" id="pose" type="range" min="1" max="5" value="2"><small>Preview without a camera</small></div></div>
+ </div></article><article class="entry" id="cue" data-category="Computer vision">
+ <button class="art" aria-label="Try AirCue"><!-- Project preview --><canvas aria-hidden="true"></canvas><span>04 / 08</span></button>
+ <div class="story"><small>Computer vision</small><h3>AirCue</h3><p>When I rehearse, I want to know which slide takes too long. AirCue times each slide and lets me change pages with a gesture.</p><div class="stack">JavaScript · PDF.js · MediaPipe</div>
+ <div class="links"><button class="demo" >Live demo ↗</button><button class="build" aria-expanded="false" aria-controls="how-cue">How I built it ＋</button><a href="https://github.com/ROHANVARMAA/ROHANVARMAA.github.io/blob/main/assets/lab.js">Demo code <span aria-hidden="true">↗</span></a></div>
+ <div id="how-cue" class="how" hidden><p>I use PDF.js to display slides and measure time between page changes. Returning to a slide adds to its total. The sample deck below demonstrates the timing logic with manual controls.</p></div>
+ </div></article><article class="entry" id="briefing" data-category="Language tools">
+ <button class="art" aria-label="Try Intelligenc"><!-- Project preview --><canvas aria-hidden="true"></canvas><span>05 / 08</span></button>
+ <div class="story"><small>Language tools</small><h3>Intelligenc</h3><p>A prototype for turning long videos into short, timestamped notes. Try the transcript tool with your own text.</p><div class="stack">Next.js · React · TypeScript · Gemini API · Prisma · SQLite</div>
+ <div class="links"><button class="demo" >Live demo ↗</button><button class="build" aria-expanded="false" aria-controls="how-briefing">How I built it ＋</button><a href="https://github.com/ROHANVARMAA/ROHANVARMAA.github.io/blob/main/assets/lab.js">Demo code <span aria-hidden="true">↗</span></a></div>
+ <div id="how-briefing" class="how" hidden><p>The AI-assisted prototype is designed to retrieve captions, organize them with Gemini and store notes in SQLite. For the full app, public deployment and runtime verification are not yet available. This browser demo extracts the first sentence of each passage locally.</p></div>
+ </div></article><article class="entry" id="nba" data-category="Coursework">
+ <button class="art" aria-label="Try NBA Player Performance Analysis"><!-- Project preview --><canvas aria-hidden="true"></canvas><span>06 / 08</span></button>
+ <div class="story"><small>Coursework</small><h3>NBA Player Performance Analysis</h3><p>Do the players who score the most also create shots for teammates? I compared scoring, assists and rebounds in the 2024–25 season.</p><div class="stack">Python · pandas · Matplotlib · Seaborn</div>
+ <div class="links"><button class="demo" >Live demo ↗</button><button class="build" aria-expanded="false" aria-controls="how-nba">How I built it ＋</button><a href="https://github.com/Data-Dunkers/data/blob/main/NBA/player/nba_player_stats_2024-2025.csv">Dataset <span aria-hidden="true">↗</span></a><a href="https://github.com/ROHANVARMAA/ROHANVARMAA.github.io/blob/main/assets/lab.js">Demo code <span aria-hidden="true">↗</span></a></div>
+ <div id="how-nba" class="how" hidden><p>I set a 40-game minimum to reduce the effect of short stints. That left 352 players. The correlation between scoring and assists was 0.73. Change the cutoff to see who makes the leaderboard.</p></div>
+ </div></article><article class="entry" id="books" data-category="Coursework">
+ <button class="art" aria-label="Try Book Ratings &amp; Bestseller Popularity"><!-- Project preview --><canvas aria-hidden="true"></canvas><span>07 / 08</span></button>
+ <div class="story"><small>Coursework</small><h3>Book Ratings &amp; Bestseller Popularity</h3><p>I looked at Goodreads ratings and bestseller lists to see whether popular books always earn higher scores.</p><div class="stack">Python · pandas · Altair · Jupyter</div>
+ <div class="links"><button class="demo" >Live demo ↗</button><button class="build" aria-expanded="false" aria-controls="how-books">How I built it ＋</button><a href="https://github.com/ROHANVARMAA/is310-coding-assignments/tree/main/pandas-eda">Notebook <span aria-hidden="true">↗</span></a><a href="https://github.com/ROHANVARMAA/ROHANVARMAA.github.io/blob/main/assets/lab.js">Demo code <span aria-hidden="true">↗</span></a></div>
+ <div id="how-books" class="how" hidden><p>I cleaned the title and author fields before joining the tables. Ratings clustered around 3.8–4.2. Here you can rank books from the Goodreads sample by score or number of ratings. Rating counts measure reader activity, not sales.</p></div>
+ </div></article><article class="entry" id="mood" data-category="Coursework">
+ <button class="art" aria-label="Try Music Mood &amp; Theme Dataset"><!-- Project preview --><canvas aria-hidden="true"></canvas><span>08 / 08</span></button>
+ <div class="story"><small>Coursework</small><h3>Music Mood &amp; Theme Dataset</h3><p>How would you describe a song without playing it? I labeled tracks by mood, theme and energy, then built a way to browse those choices.</p><div class="stack">Excel · CSV · Data labeling</div>
+ <div class="links"><button class="demo" >Live demo ↗</button><button class="build" aria-expanded="false" aria-controls="how-mood">How I built it ＋</button><a href="https://github.com/ROHANVARMAA/is310-coding-assignments/tree/main/music_dataset">Dataset <span aria-hidden="true">↗</span></a><a href="https://github.com/ROHANVARMAA/ROHANVARMAA.github.io/blob/main/assets/lab.js">Demo code <span aria-hidden="true">↗</span></a></div>
+ <div id="how-mood" class="how" hidden><p>I assigned seven fields to each track. Mood is a personal judgment, so the explorer shows my labels and lets you compare songs with the same energy.</p></div>
+ </div></article><dialog id="lab" aria-label="Interactive project demo"><header><small>Interactive demo</small><button data-close>Close ×</button></header><h3></h3><div id="play"></div></dialog>
     </section>
     <section class="section shell" id="experience" aria-labelledby="exp-title">
       <div class="section-head"><div><p class="eyebrow">02 / Experience &amp; education</p><h2 id="exp-title">Experience<span class="accent">.</span></h2></div><p>Research, data pipelines and coursework at the intersection of information and computing.</p></div>
@@ -155,21 +112,15 @@
     <section class="section shell" id="about" aria-labelledby="about-title">
       <div class="section-head"><div><p class="eyebrow">03 / About</p><h2 id="about-title">About me<span class="accent">.</span></h2></div></div>
       <div class="about-grid">
-        <div class="tile about-copy"><p>I'm Rohan, an Information Sciences and Data Science student at UIUC with interests in AI/ML, analytics and information retrieval. I enjoy approaching a question through data, then finding a clear way to communicate what the results actually mean.</p><p>Outside academics, I enjoy playing and watching basketball. I also like city views — the Chicago skyline is a reminder to stay curious and keep growing.</p></div>
-        <figure class="photo-card"><img src="profile.jpg" alt="Chicago River surrounded by downtown skyscrapers under a blue sky" width="960" height="1280" loading="lazy"><figcaption>Chicago, Illinois</figcaption></figure>
-
-      </div>
-    </section>
+        <div class="about-copy"><p>I’m Rohan. One question I keep coming back to is “Why did this song show up in my recommendations?” I’m just as interested in what happens before and after the model runs.</p><p>I like cleaning up messy data, figuring out what a result means, and designing a screen that makes it easy for someone else to try. Outside class, you’ll usually find me watching basketball or playing a game.</p></div>
+      <div class="interests"><h3>Areas of interest</h3><div></div><p aria-live="polite"></p></div></div></section>
     <section class="section shell" id="skills" aria-labelledby="tech-title">
     <div class="section-head"><div><p class="eyebrow">04 / Skills</p><h2 id="tech-title">Technical <span class="accent">toolkit.</span></h2></div><p>Choose a category to highlight the tools I use. Hover over the globe to pause it.</p></div>
     <div class="toolbox"><div class="hero-visual" aria-hidden="true"><canvas id="signal-canvas"></canvas></div><article class="tile skills">
 
-          <div class="skill-row"><h4>Languages &amp; databases</h4><div class="tags"><span>Python</span><span>SQL / MySQL</span><span>Java</span><span>C / C++</span></div></div>
-          <div class="skill-row"><h4>Data science &amp; ML</h4><div class="tags"><span>Pandas</span><span>NumPy</span><span>scikit-learn</span><span>Matplotlib</span><span>Plotly</span></div></div>
-          <div class="skill-row"><h4>Tools</h4><div class="tags"><span>Git / GitHub</span><span>Streamlit</span><span>Excel</span><span>Linux</span></div></div>
-        </article></div></section>
+          <div class="skill-row"><h4>Languages &amp; databases</h4><div class="tags"><span>Python</span><span>SQL / MySQL</span><span>Java</span><span>C</span><span>C++</span><span>JavaScript</span><span>TypeScript</span><span>SQLite</span></div></div><div class="skill-row"><h4>AI &amp; machine learning</h4><div class="tags"><span>scikit-learn</span><span>Regression</span><span>Nearest neighbors</span><span>TF-IDF</span><span>RAG</span><span>MediaPipe</span><span>OpenCV</span><span>Gemini API</span></div></div><div class="skill-row"><h4>Data engineering</h4><div class="tags"><span>Data ingestion</span><span>Cleaning</span><span>Normalization</span><span>Indexing</span><span>Prisma</span><span>CSV</span></div></div><div class="skill-row"><h4>Data analysis</h4><div class="tags"><span>pandas</span><span>NumPy</span><span>Matplotlib</span><span>Plotly</span><span>Altair</span><span>Seaborn</span><span>Excel</span><span>Jupyter</span></div></div><div class="skill-row"><h4>Web &amp; UI</h4><div class="tags"><span>HTML</span><span>CSS</span><span>React</span><span>Next.js</span><span>Streamlit</span><span>Canvas</span><span>Responsive design</span></div></div><div class="skill-row"><h4>Tools</h4><div class="tags"><span>Git</span><span>GitHub</span><span>Linux</span><span>macOS</span><span>Playwright</span><span>pytest</span></div></div></article></div></section>
     <section class="section shell" id="contact" aria-labelledby="contact-title">
-      <div class="contact-tile"><div><p class="eyebrow">05 / Contact</p><h2 id="contact-title">Let's connect<span class="accent">.</span></h2><p>Interested in data science, machine learning and analytics opportunities.</p></div><div class="contact-actions"><button class="button secondary" id="copyEmail">Copy email</button><a class="button primary" href="mailto:grohavarma@gmail.com">Email me <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://www.linkedin.com/in/rohanvarmagottumukkala/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button secondary" href="ROHAN_RESUME.pdf">Resume <span aria-hidden="true">↗</span></a></div></div>
+      <div class="contact-tile"><div><p class="eyebrow">05 / Contact</p><h2 id="contact-title">Let's connect<span class="accent">.</span></h2><p>Have a project in mind or a question about my work? I’d love to hear from you.</p></div><div class="contact-actions"><a class="button secondary" href="https://github.com/ROHANVARMAA">GitHub ↗</a><button class="button secondary" id="copyEmail">Copy email</button><a class="button primary" href="mailto:grohavarma@gmail.com">Email me <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://www.linkedin.com/in/rohanvarmagottumukkala/">LinkedIn <span aria-hidden="true">↗</span></a><a class="button secondary" href="ROHAN_RESUME.pdf">Resume <span aria-hidden="true">↗</span></a></div></div>
     </section>
   </main>
   <footer class="footer shell"><span>© 2026 Rohan Varma Gottumukkala</span><span>Champaign, Illinois</span><a href="#home">Back to top ↑</a></footer>
